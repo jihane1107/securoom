@@ -1,0 +1,53 @@
+
+[200] Connexion admin (mot de passe + clé)
+      -> {'decision': 'accord', 'niveau': 1}
+
+Utilisateurs créés : enrôleur=u-459526ad ingénieur=u-41712e56 technicien=u-3460d46b
+
+[200] Remise d'un terminal (clé) à l'agent d'enrôlement
+      -> {'user_id': 'u-459526ad', 'statut': 'actif'}
+
+[400] Refus : un ingénieur reçoit sa clé seulement à l'enrôlement biométrique
+      -> {'detail': "Pour ce rôle, la clé est enregistrée lors de l'enrôlement biométrique"}
+
+[200] Connexion de l'agent d'enrôlement
+      -> {'decision': 'accord', 'niveau': 1}
+
+[200] Enrôlement de l'ingénieur (personne A)
+      -> {'user_id': 'u-41712e56', 'statut': 'actif', 'references': [{'modalite': 'visage', 'version': 'lbp6x6-v1/mfcc19-v1', 'enrole_le': '2026-12-08T22:11:09+00:00', 'expire_le': '2028-12-07T22:11:09+00:00'}, {'modalite': 'voix', 'version': 'lbp6x6-v1/mfcc19-v1', 'enrole_le': '2026-12-08T22:11:09+00:00', 'expire_le': '2028-12-07T22:11:09+00:00'}]}
+
+[200] Enrôlement du technicien (personne B)
+      -> {'user_id': 'u-3460d46b', 'statut': 'actif', 'references': [{'modalite': 'visage', 'version': 'lbp6x6-v1/mfcc19-v1', 'enrole_le': '2026-12-08T22:11:09+00:00', 'expire_le': '2028-12-07T22:11:09+00:00'}, {'modalite': 'voix', 'version': 'lbp6x6-v1/mfcc19-v1', 'enrole_le': '2026-12-08T22:11:09+00:00', 'expire_le': '2028-12-07T22:11:09+00:00'}]}
+
+[200] Accès légitime : A -> salle serveurs (N3)
+      -> {'decision': 'accord', 'ressource': 'salle_serveurs', 'niveau': 3, 'scores': {'visage': 0.986, 'voix': 0.6987, 'fusion': 0.8934, 'seuil': 0.7637}}
+
+[401] Imposteur C avec le terminal de A -> supervision
+      -> {'decision': 'refus', 'detail': 'Biométrie non concordante', 'scores': {'visage': 0.9854, 'voix': 0.2903, 'fusion': 0.6886, 'seuil': 0.7093}}
+
+[200] Accès légitime : B -> supervision (N2)
+      -> {'decision': 'accord', 'ressource': 'supervision', 'niveau': 2, 'scores': {'visage': 0.9914, 'voix': 0.8461, 'fusion': 0.9875, 'seuil': 0.7093}}
+
+[401] Rejeu de la requête précédente
+      -> {'detail': 'REJEU_DETECTE'}
+
+[403] RBAC : technicien -> salle serveurs
+      -> {'detail': 'Votre rôle ne donne pas accès à cette ressource'}
+
+[200] Méthode alternative du technicien
+      -> {'decision': 'accord', 'niveau': 1}
+
+[403] Jeton niveau 1 -> supervision
+      -> {'detail': 'Accès refusé : niveau 2 et permission requis'}
+
+[200] Jeton niveau 1 -> intranet
+      -> {'ressource': 'intranet', 'message': 'Accès accordé à intranet'}
+
+[200] Révocation du technicien
+      -> {'user_id': 'u-3460d46b', 'statut': 'revoque', 'references_supprimees': 2}
+
+[403] Tentative après révocation
+      -> {'detail': 'Compte revoque'}
+
+[200] Vérification de la chaîne du journal
+      -> {'integre': True, 'nb_entrees': 20}

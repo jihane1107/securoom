@@ -1,0 +1,96 @@
+{
+ "n_genuine": 130,
+ "n_imposteurs": 2470,
+ "FTA_visage": 0.065,
+ "FTA_voix": 0.0,
+ "poids_visage": 0.4,
+ "seuils": {
+  "N2": 0.7093,
+  "N3": 0.7637
+ },
+ "EER_visage": 0.2154,
+ "EER_voix": 0.0842,
+ "EER_fusion": 0.0615,
+ "visage_FAR1pct_dev": {
+  "seuil": 0.9883,
+  "FAR_test": 0.0158,
+  "FRR_test": 0.4615
+ },
+ "voix_FAR1pct_dev": {
+  "seuil": 0.426,
+  "FAR_test": 0.0466,
+  "FRR_test": 0.1077
+ },
+ "fusion_N2": {
+  "seuil": 0.7093,
+  "FAR_test": 0.0364,
+  "FRR_test": 0.0692
+ },
+ "fusion_N3": {
+  "seuil": 0.7637,
+  "FAR_test": 0.0089,
+  "FRR_test": 0.1462
+ },
+ "identification_rang1": {
+  "visage": 0.7231,
+  "voix": 0.8923,
+  "fusion": 0.9385
+ },
+ "identification_nb_essais": 130,
+ "FRR_par_utilisateur_N2": {
+  "21": 0.0,
+  "22": 0.0,
+  "23": 0.0,
+  "24": 0.0,
+  "25": 0.0,
+  "26": 0.0,
+  "27": 0.0,
+  "28": 0.0,
+  "29": 0.0,
+  "30": 0.0,
+  "31": 0.143,
+  "32": 0.0,
+  "33": 0.143,
+  "34": 0.75,
+  "35": 0.571,
+  "36": 0.0,
+  "37": 0.0,
+  "38": 0.0,
+  "39": 0.0,
+  "40": 0.0
+ },
+ "robustesse": {
+  "visage_flou": {
+   "FTA": 0.1,
+   "EER_visage": 0.4614,
+   "EER_voix": 0.0802,
+   "EER_fusion": 0.0802,
+   "FRR_fusion_N2": 1.0,
+   "FAR_fusion_N2": 0.0
+  },
+  "visage_sombre": {
+   "FTA": 0.0714,
+   "EER_visage": 0.2769,
+   "EER_voix": 0.084,
+   "EER_fusion": 0.0927,
+   "FRR_fusion_N2": 0.3692,
+   "FAR_fusion_N2": 0.0045
+  },
+  "voix_bruit_20dB": {
+   "FTA": 0.0,
+   "EER_visage": 0.2154,
+   "EER_voix": 0.3385,
+   "EER_fusion": 0.2012,
+   "FRR_fusion_N2": 0.2538,
+   "FAR_fusion_N2": 0.0818
+  },
+  "voix_bruit_10dB": {
+   "FTA": 0.0,
+   "EER_visage": 0.2154,
+   "EER_voix": 0.4401,
+   "EER_fusion": 0.2615,
+   "FRR_fusion_N2": 0.5077,
+   "FAR_fusion_N2": 0.1093
+  }
+ }
+}
